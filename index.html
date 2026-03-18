@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="YouTube Editing Masterclass — Aprende en vivo el sistema exacto de edición que retiene, convierte y construye autoridad.">
+<title>YouTube Editing Masterclass — Taller en Vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════
+   TOKENS & RESET
+═══════════════════════════════════════ */
+:root {
+  --black:       #070707;
+  --black2:      #0f0f0f;
+  --black3:      #181818;
+  --black4:      #222222;
+  --white:       #F0EDE6;
+  --white2:      #A8A49C;
+  --white3:      #6a6660;
+  --amber:       #E8A020;
+  --amber2:      #c4861a;
+  --amber-dim:   rgba(232,160,32,0.12);
+  --amber-line:  rgba(232,160,32,0.22);
+  --red:         #C94040;
+  --green:       #4CAF80;
+  --gap-sm:      clamp(2.5rem,5vw,4rem);
+  --gap:         clamp(4rem,8vw,7rem);
+  --gap-lg:      clamp(5rem,10vw,9rem);
+  --r:           0px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  overflow-x: hidden;
+  cursor: default;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ═══════════════════════════════════════
+   NOISE TEXTURE
+═══════════════════════════════════════ */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: .7;
+}
+
+/* ═══════════════════════════════════════
+   TYPE UTILS
+═══════════════════════════════════════ */
+.d { font-family: 'Bebas Neue', sans-serif; letter-spacing:.025em; line-height:.92; }
+.mono { font-family:'DM Mono',monospace; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
+.amber { color: var(--amber); }
+.dim   { color: var(--white2); }
+
+/* ═══════════════════════════════════════
+   LABEL ROW
+═══════════════════════════════════════ */
+.label-row {
+  display: flex; align-items: center; gap: .8rem;
+  color: var(--amber); margin-bottom: 1rem;
+}
+.label-row::before {
+  content:''; display:block;
+  width:1.8rem; height:1px; background:var(--amber);
+  flex-shrink:0;
+}
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn {
+  display: inline-block;
+  font-family:'DM Mono',monospace;
+  font-size:.75rem; letter-spacing:.1em; text-transform:uppercase;
+  padding:1rem 2.4rem;
+  transition: transform .2s, box-shadow .2s, background .2s;
+  position:relative; overflow:hidden; cursor:pointer; border:none;
+}
+.btn::after {
+  content:''; position:absolute; inset:0;
+  background:rgba(255,255,255,.13);
+  transform:translateX(-105%);
+  transition:transform .35s ease;
+}
+.btn:hover::after { transform:translateX(0); }
+.btn:hover { transform:translateY(-2px); }
+
+.btn-amber {
+  background:var(--amber); color:var(--black); font-weight:500;
+}
+.btn-amber:hover { box-shadow:0 14px 44px rgba(232,160,32,.35); }
+
+.btn-outline {
+  background:transparent; color:var(--white);
+  border:1px solid rgba(255,255,255,.18);
+}
+.btn-outline:hover { border-color:var(--amber); color:var(--amber); }
+
+.btn-lg { font-size:.82rem; padding:1.2rem 3rem; }
+.btn-full { width:100%; text-align:center; display:block; }
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:800;
+  padding:1.1rem 5vw;
+  display:flex; justify-content:space-between; align-items:center;
+  transition: background .4s, backdrop-filter .4s;
+}
+#nav.scrolled {
+  background:rgba(7,7,7,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.nav-brand {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem; letter-spacing:.1em; color:var(--amber);
+}
+.nav-links { display:flex; gap:2rem; align-items:center; }
+.nav-links a {
+  font-size:.78rem; color:var(--white2); letter-spacing:.05em;
+  transition:color .2s;
+}
+.nav-links a:hover { color:var(--white); }
+.nav-cta { margin-left:.5rem; }
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Hero Background Image Zone ── */
+.hero-bg-img {
+  position: absolute; inset: 0;
+  z-index: 0;
+}
+/* IMAGE ZONE: Replace the background-color with your hero image */
+/* Recommended: 1920×1080px, dark cinematic shot of editing setup */
+.hero-bg-img img,
+.hero-bg-img .img-placeholder {
+  width:100%; height:100%; object-fit:cover;
+}
+.hero-bg-img::after {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    linear-gradient(to right, rgba(7,7,7,.95) 45%, rgba(7,7,7,.4) 100%),
+    linear-gradient(to top,   rgba(7,7,7,.8)  0%, transparent 50%);
+}
+
+.hero-inner {
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:3rem; align-items:center;
+  padding:140px 5vw 4rem;
+  max-width:1400px; margin:0 auto; width:100%;
+}
+
+/* Left */
+.hero-eyebrow {
+  display:flex; align-items:center; gap:.8rem;
+  color:var(--amber); margin-bottom:1.5rem;
+}
+.hero-eyebrow-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--amber);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100%{ opacity:1; transform:scale(1); }
+  50%{ opacity:.4; transform:scale(1.4); }
+}
+
+.hero-h1 {
+  font-size: clamp(3.2rem,6.5vw,6.8rem);
+  margin-bottom:1.5rem;
+}
+.hero-h1 em { font-style:normal; color:var(--amber); display:block; }
+
+.hero-sub {
+  font-size:clamp(.95rem,1.3vw,1.1rem);
+  color:var(--white2); max-width:480px;
+  margin-bottom:2.5rem; line-height:1.75;
+}
+
+.hero-actions { display:flex; flex-direction:column; gap:1rem; align-items:flex-start; }
+.hero-micro {
+  font-size:.76rem; color:var(--white2);
+  display:flex; align-items:center; gap:.5rem;
+}
+.hero-micro::before { content:'✓'; color:var(--amber); }
+
+/* Right — event card */
+.event-card {
+  background:var(--black2);
+  border:1px solid var(--amber-line);
+  padding:2.5rem;
+  position:relative;
+}
+.event-card::before {
+  content:''; position:absolute;
+  top:0;left:0;right:0; height:2px;
+  background:linear-gradient(90deg,var(--amber),transparent);
+}
+.event-live-tag {
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:var(--red); color:#fff;
+  font-family:'DM Mono',monospace; font-size:.62rem;
+  letter-spacing:.1em; text-transform:uppercase;
+  padding:.3rem .9rem; margin-bottom:1.8rem;
+}
+.event-stats {
+  display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;
+  margin-bottom:2rem;
+}
+.estat { border-left:2px solid var(--amber); padding-left:1rem; }
+.estat-n {
+  font-family:'Bebas Neue',sans-serif; font-size:2.6rem;
+  line-height:1; color:var(--white);
+}
+.estat-l { font-size:.68rem; color:var(--white2); text-transform:uppercase; letter-spacing:.08em; margin-top:.15rem; }
+
+.event-meta {
+  border-top:1px solid rgba(255,255,255,.07);
+  padding-top:1.5rem;
+  display:flex; flex-direction:column; gap:.7rem;
+}
+.emeta-row { display:flex; justify-content:space-between; font-size:.82rem; }
+.emeta-k { color:var(--white2); }
+.emeta-v { color:var(--white); font-weight:500; }
+.emeta-v.hi { color:var(--amber); font-weight:700; font-size:.95rem; }
+
+/* ═══════════════════════════════════════
+   COUNTDOWN
+═══════════════════════════════════════ */
+#countdown {
+  background:var(--black2);
+  border-top:1px solid rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  padding:1.2rem 5vw;
+  display:flex; align-items:center; justify-content:center; gap:2.5rem;
+  flex-wrap:wrap;
+  position:relative; z-index:2;
+}
+.cd-label { color:var(--white2); }
+.cd-units { display:flex; gap:1.5rem; }
+.cd-unit { text-align:center; min-width:3rem; }
+.cd-n {
+  font-family:'Bebas Neue',sans-serif; font-size:2.4rem;
+  line-height:1; color:var(--amber); display:block;
+}
+.cd-l { font-size:.58rem; color:var(--white2); letter-spacing:.1em; text-transform:uppercase; }
+
+/* ═══════════════════════════════════════
+   PROBLEM — SOCIAL PROOF STRIP
+═══════════════════════════════════════ */
+#proof-strip {
+  padding:1.5rem 5vw;
+  background:var(--black3);
+  display:flex; align-items:center; gap:3rem;
+  overflow:hidden; flex-wrap:wrap;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.proof-item {
+  display:flex; align-items:center; gap:.7rem;
+  font-size:.78rem; color:var(--white2); white-space:nowrap;
+}
+.proof-item span { color:var(--amber); font-weight:700; }
+
+/* ═══════════════════════════════════════
+   IMPACT IMAGE — FULL BLEED
+═══════════════════════════════════════ */
+/* Reusable full-bleed image zone used twice in the page */
+.impact-img-zone {
+  width:100%;
+  position:relative;
+  overflow:hidden;
+}
+.impact-img-zone .img-placeholder,
+.impact-img-zone img {
+  width:100%; display:block; object-fit:cover;
+}
+.impact-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, transparent 50%, var(--black) 100%);
+}
+
+/* ═══════════════════════════════════════
+   PROBLEM
+═══════════════════════════════════════ */
+#problem {
+  padding:var(--gap) 5vw;
+  max-width:1400px; margin:0 auto;
+}
+.problem-split {
+  display:grid; grid-template-columns:1fr 1.2fr; gap:5rem; align-items:center;
+}
+.problem-h2 { font-size:clamp(3rem,5.5vw,5.5rem); margin-bottom:1.5rem; }
+.problem-body { color:var(--white2); line-height:1.8; margin-bottom:2.5rem; font-size:.95rem; }
+.pain-list { display:flex; flex-direction:column; gap:1.2rem; list-style:none; }
+.pain-list li {
+  display:flex; gap:1rem;
+  background:var(--black2);
+  border:1px solid rgba(255,255,255,.05);
+  padding:1.2rem 1.5rem;
+  font-size:.85rem; line-height:1.5;
+  border-left:2px solid var(--red);
+  transition:border-color .2s;
+}
+.pain-list li:hover { border-left-color:var(--amber); }
+.pain-list li b { display:block; margin-bottom:.2rem; color:var(--white); }
+
+/* Problem right — image zone */
+.problem-img {
+  aspect-ratio:4/5;
+  position:relative;
+  overflow:hidden;
+}
+/* IMAGE ZONE: before/after split or editing screenshot */
+/* Recommended: 800×1000px — timeline screenshot or split comparison */
+.problem-img .img-placeholder,
+.problem-img img {
+  width:100%; height:100%; object-fit:cover;
+}
+.problem-img-badge {
+  position:absolute; bottom:1.5rem; left:1.5rem;
+  background:var(--black); border:1px solid var(--amber-line);
+  padding:.8rem 1.2rem;
+  font-size:.72rem; color:var(--white2);
+}
+.problem-img-badge b { color:var(--amber); font-size:1.2rem; display:block; }
+
+/* ═══════════════════════════════════════
+   CURRICULUM
+═══════════════════════════════════════ */
+#curriculum {
+  background:var(--black2);
+  padding:var(--gap) 5vw;
+}
+.curriculum-head {
+  display:grid; grid-template-columns:1fr 1fr; gap:3rem;
+  align-items:end; margin-bottom:3.5rem;
+  max-width:1400px; margin-left:auto; margin-right:auto;
+}
+.curriculum-h2 { font-size:clamp(2.8rem,5vw,5rem); }
+.curriculum-intro { color:var(--white2); font-size:.9rem; line-height:1.75; }
+
+.module-grid { max-width:1400px; margin:0 auto; }
+.module-row {
+  display:grid; grid-template-columns:3.5rem 1fr auto;
+  gap:1.5rem; align-items:center;
+  padding:1.6rem 1.5rem;
+  border-top:1px solid rgba(255,255,255,.06);
+  background:transparent;
+  border-left:2px solid transparent;
+  transition:background .2s, border-color .2s;
+  cursor:default;
+}
+.module-row:last-child { border-bottom:1px solid rgba(255,255,255,.06); }
+.module-row:hover { background:var(--black3); border-left-color:var(--amber); }
+.m-num { font-family:'DM Mono',monospace; font-size:.7rem; color:var(--amber); letter-spacing:.1em; }
+.m-title { font-size:.95rem; font-weight:500; margin-bottom:.2rem; }
+.m-desc { font-size:.78rem; color:var(--white2); }
+.m-tag {
+  font-family:'DM Mono',monospace; font-size:.58rem;
+  color:var(--amber); border:1px solid var(--amber-line);
+  padding:.2rem .7rem; white-space:nowrap; letter-spacing:.08em;
+}
+
+/* ═══════════════════════════════════════
+   IMPACT IMAGE 1 — PROCESS SHOT
+═══════════════════════════════════════ */
+/* IMAGE ZONE: Show editing in action — timeline, screen, hands on keyboard */
+/* Recommended: 1920×700px — wide cinematic crop */
+#impact-1 {
+  height: clamp(280px, 40vw, 560px);
+  position:relative; overflow:hidden;
+}
+#impact-1 .img-placeholder,
+#impact-1 img { width:100%; height:100%; object-fit:cover; }
+#impact-1::after {
+  content:''; position:absolute; inset:0;
+  background:
+    linear-gradient(to right, rgba(7,7,7,.6) 0%, transparent 50%, rgba(7,7,7,.6) 100%),
+    linear-gradient(to bottom, rgba(7,7,7,.3), transparent 30%, transparent 70%, rgba(7,7,7,.5));
+}
+.impact-caption {
+  position:absolute; bottom:2.5rem; left:5vw;
+  z-index:2;
+}
+
+/* ═══════════════════════════════════════
+   FOR WHO
+═══════════════════════════════════════ */
+#for-who { padding:var(--gap) 5vw; max-width:1400px; margin:0 auto; }
+.for-who-head { text-align:center; margin-bottom:3.5rem; }
+.for-who-h2 { font-size:clamp(2.8rem,5vw,5rem); margin-bottom:.8rem; }
+.for-who-sub { color:var(--white2); max-width:520px; margin:0 auto; font-size:.9rem; }
+.for-who-cols {
+  display:grid; grid-template-columns:1fr 1fr; gap:1px;
+  background:rgba(255,255,255,.06);
+}
+.fw-col { background:var(--black); padding:3rem 2.5rem; }
+.fw-col.alt { background:var(--black2); }
+.fw-col-title {
+  font-family:'Bebas Neue',sans-serif; font-size:1.6rem;
+  letter-spacing:.05em; margin-bottom:2rem;
+  display:flex; align-items:center; gap:.8rem;
+}
+.check-list { list-style:none; display:flex; flex-direction:column; gap:1rem; }
+.check-list li { display:flex; gap:.8rem; font-size:.85rem; color:var(--white2); line-height:1.55; }
+.check-list li b { color:var(--white); }
+.yes-icon::before { content:'✓'; color:var(--green); flex-shrink:0; margin-top:.15rem; }
+.no-icon::before  { content:'✕'; color:var(--red);   flex-shrink:0; margin-top:.15rem; }
+
+/* ═══════════════════════════════════════
+   INSTRUCTOR
+═══════════════════════════════════════ */
+#instructor {
+  background:var(--black2);
+  padding:var(--gap) 5vw;
+}
+.instructor-inner {
+  max-width:1400px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1.5fr; gap:5rem; align-items:center;
+}
+.instructor-img-wrap { position:relative; }
+/* IMAGE ZONE: Professional photo of instructor */
+/* Recommended: 700×900px — studio/editorial style, dark bg preferred */
+.instructor-img {
+  aspect-ratio:3/4;
+  background:var(--black3);
+  border:1px solid var(--amber-line);
+  overflow:hidden; position:relative;
+}
+.instructor-img .img-placeholder,
+.instructor-img img { width:100%; height:100%; object-fit:cover; }
+.instructor-corner {
+  position:absolute; bottom:-1.2rem; right:-1.2rem;
+  width:55%; height:55%;
+  border:1px solid var(--amber-line); z-index:-1;
+}
+.instructor-h2 { font-size:clamp(2.8rem,4.5vw,4.5rem); margin-bottom:.5rem; }
+.instructor-role {
+  color:var(--amber); font-size:.78rem; letter-spacing:.1em;
+  text-transform:uppercase; margin-bottom:2rem;
+  display:flex; align-items:center; gap:.6rem;
+}
+.instructor-role::before { content:'●'; font-size:.5rem; }
+.instructor-bio { color:var(--white2); font-size:.9rem; line-height:1.8; margin-bottom:1rem; }
+.instructor-kpis {
+  display:flex; gap:3rem; padding-top:2rem;
+  border-top:1px solid rgba(255,255,255,.07);
+  margin-top:1.5rem;
+}
+.ikpi-n { font-family:'Bebas Neue',sans-serif; font-size:2.8rem; color:var(--amber); line-height:1; display:block; }
+.ikpi-l { font-size:.68rem; color:var(--white2); text-transform:uppercase; letter-spacing:.08em; }
+
+/* ═══════════════════════════════════════
+   IMPACT IMAGE 2 — RESULTS / TESTIMONIAL BG
+═══════════════════════════════════════ */
+/* IMAGE ZONE: Show results — analytics dashboard, student screenshot, or b-roll of happy creator */
+/* Recommended: 1920×600px — wide crop */
+#impact-2 {
+  height:clamp(240px,35vw,500px);
+  position:relative; overflow:hidden;
+}
+#impact-2 .img-placeholder,
+#impact-2 img { width:100%; height:100%; object-fit:cover; }
+#impact-2::after {
+  content:''; position:absolute; inset:0;
+  background:
+    linear-gradient(to bottom, rgba(7,7,7,.5) 0%, transparent 40%, transparent 60%, rgba(7,7,7,.7) 100%),
+    linear-gradient(to right, rgba(7,7,7,.5) 0%, transparent 40%);
+}
+.impact-2-text {
+  position:absolute; inset:0; z-index:2;
+  display:flex; align-items:center;
+  padding:0 5vw;
+}
+.impact-2-quote {
+  max-width:600px;
+}
+.impact-2-quote blockquote {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1.8rem,3.5vw,3.2rem);
+  line-height:1.1;
+  margin-bottom:1rem;
+}
+.impact-2-quote cite { font-size:.78rem; color:var(--white2); font-style:normal; letter-spacing:.05em; }
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+#testimonials { padding:var(--gap) 5vw; max-width:1400px; margin:0 auto; }
+.testimonials-h2 { font-size:clamp(2.5rem,4.5vw,4.5rem); margin-bottom:3rem; }
+.testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,.06); }
+.testi-card {
+  background:var(--black); padding:2rem;
+  transition:background .2s;
+  display:flex; flex-direction:column; gap:1.2rem;
+}
+.testi-card:hover { background:var(--black3); }
+.testi-stars { color:var(--amber); font-size:.85rem; letter-spacing:.1em; }
+.testi-text { color:var(--white2); font-size:.85rem; line-height:1.7; flex:1; }
+/* IMAGE ZONE per testimonial: small avatar photo */
+/* Recommended: 80×80px circular — real student photo */
+.testi-author { display:flex; align-items:center; gap:.8rem; }
+.testi-avatar {
+  width:42px; height:42px; border-radius:50%;
+  background:var(--black3); border:1px solid var(--amber-line);
+  overflow:hidden; flex-shrink:0;
+}
+.testi-avatar .img-placeholder,
+.testi-avatar img { width:100%; height:100%; object-fit:cover; }
+.testi-name { font-size:.82rem; font-weight:500; }
+.testi-handle { font-size:.72rem; color:var(--amber); }
+
+/* ═══════════════════════════════════════
+   WHAT'S INCLUDED
+═══════════════════════════════════════ */
+#included {
+  background:var(--black2);
+  padding:var(--gap) 5vw;
+}
+.included-inner { max-width:1400px; margin:0 auto; }
+.included-h2 { font-size:clamp(2.5rem,4.5vw,4.5rem); margin-bottom:3rem; }
+.included-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:rgba(255,255,255,.06);
+}
+.inc-item {
+  background:var(--black); padding:2.5rem 2rem;
+  transition:background .2s;
+}
+.inc-item:hover { background:var(--black3); }
+.inc-icon { font-size:1.6rem; margin-bottom:1.2rem; display:block; }
+.inc-title { font-size:.95rem; font-weight:700; margin-bottom:.5rem; }
+.inc-desc { font-size:.78rem; color:var(--white2); line-height:1.6; }
+
+/* ═══════════════════════════════════════
+   PRICING — THE FULL SYSTEM
+═══════════════════════════════════════ */
+#pricing { padding:var(--gap-lg) 5vw; }
+.pricing-inner { max-width:1400px; margin:0 auto; }
+.pricing-head { text-align:center; margin-bottom:4rem; }
+.pricing-h2 { font-size:clamp(3rem,5.5vw,5.5rem); margin-bottom:1rem; }
+.pricing-sub { color:var(--white2); max-width:560px; margin:0 auto; font-size:.9rem; line-height:1.75; }
+
+/* Toggle */
+.pricing-toggle {
+  display:flex; justify-content:center; gap:0; margin-bottom:3.5rem;
+}
+.toggle-btn {
+  font-family:'DM Mono',monospace; font-size:.68rem;
+  letter-spacing:.1em; text-transform:uppercase;
+  padding:.7rem 1.8rem; cursor:pointer;
+  background:var(--black2); color:var(--white2);
+  border:1px solid rgba(255,255,255,.1);
+  transition:all .25s;
+}
+.toggle-btn.active { background:var(--amber); color:var(--black); border-color:var(--amber); font-weight:500; }
+.toggle-btn:first-child { border-right:none; }
+
+/* Individual grid */
+.individual-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  background:rgba(255,255,255,.06);
+  margin-bottom:1rem;
+}
+.ind-card {
+  background:var(--black2); padding:2rem 1.5rem;
+  display:flex; flex-direction:column; gap:1rem;
+  position:relative; transition:background .2s;
+}
+.ind-card:hover { background:var(--black3); }
+.ind-card.anchor { background:var(--black3); border-top:2px solid var(--amber); }
+.ind-level {
+  font-family:'DM Mono',monospace; font-size:.58rem;
+  letter-spacing:.1em; color:var(--white3);
+}
+.ind-title { font-size:.9rem; font-weight:600; line-height:1.3; flex:1; }
+.ind-price { font-family:'Bebas Neue',sans-serif; font-size:2.4rem; color:var(--amber); line-height:1; }
+.ind-price span { font-family:'DM Sans',sans-serif; font-size:.75rem; color:var(--white3); font-weight:300; }
+.ind-cta { font-size:.7rem; color:var(--amber); border:1px solid var(--amber-line); padding:.4rem .8rem; text-align:center; cursor:pointer; transition:background .2s, color .2s; }
+.ind-cta:hover { background:var(--amber); color:var(--black); }
+.ind-badge {
+  position:absolute; top:-.1rem; right:1rem;
+  background:var(--amber); color:var(--black);
+  font-family:'DM Mono',monospace; font-size:.55rem;
+  letter-spacing:.1em; padding:.25rem .7rem;
+}
+
+/* Bundle grid */
+.bundle-grid {
+  display:grid; grid-template-columns:repeat(3,1fr) 1.1fr; gap:1px;
+  background:rgba(255,255,255,.06);
+  margin-bottom:1rem;
+}
+.bundle-card {
+  background:var(--black2); padding:2.5rem 2rem;
+  display:flex; flex-direction:column; gap:1.2rem;
+  position:relative; transition:background .2s;
+}
+.bundle-card:hover { background:var(--black3); }
+.bundle-card.featured {
+  background:var(--black3);
+  border:1px solid var(--amber-line);
+  border-top:2px solid var(--amber);
+  margin:-1px;
+}
+.bundle-badge {
+  font-family:'DM Mono',monospace; font-size:.58rem;
+  letter-spacing:.1em; padding:.3rem .8rem;
+  display:inline-block; width:fit-content;
+}
+.badge-popular { background:var(--amber); color:var(--black); }
+.badge-pro     { background:var(--black4); color:var(--amber); border:1px solid var(--amber-line); }
+.badge-vip     { background:var(--black); color:var(--white2); border:1px solid rgba(255,255,255,.1); }
+.badge-master  { background:linear-gradient(90deg,var(--amber),var(--amber2)); color:var(--black); }
+
+.bundle-name { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:.03em; line-height:1.1; }
+.bundle-desc { font-size:.78rem; color:var(--white2); line-height:1.6; }
+
+.bundle-price-row { display:flex; align-items:flex-end; gap:.8rem; }
+.bundle-price { font-family:'Bebas Neue',sans-serif; font-size:3.2rem; color:var(--amber); line-height:1; }
+.bundle-was { font-size:.75rem; color:var(--white3); text-decoration:line-through; }
+.bundle-save {
+  background:rgba(232,160,32,.12); color:var(--amber);
+  font-family:'DM Mono',monospace; font-size:.62rem;
+  padding:.25rem .6rem; border:1px solid var(--amber-line);
+  margin-top:.4rem;
+}
+
+.bundle-includes { list-style:none; display:flex; flex-direction:column; gap:.55rem; flex:1; }
+.bundle-includes li {
+  font-size:.78rem; color:var(--white2);
+  display:flex; gap:.6rem; align-items:flex-start;
+}
+.bundle-includes li::before { content:'✦'; color:var(--amber); flex-shrink:0; font-size:.6rem; margin-top:.2rem; }
+.bundle-includes li b { color:var(--white); }
+
+/* Discount system */
+.discount-section {
+  margin-top:3.5rem;
+  background:var(--black2);
+  border:1px solid var(--amber-line);
+  padding:2.5rem;
+}
+.discount-section-title {
+  font-family:'Bebas Neue',sans-serif; font-size:1.8rem;
+  letter-spacing:.03em; margin-bottom:.5rem;
+}
+.discount-section-sub { color:var(--white2); font-size:.82rem; margin-bottom:2rem; }
+.discount-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,.06); }
+.discount-item { background:var(--black); padding:1.5rem; }
+.discount-icon { font-size:1.4rem; margin-bottom:.8rem; display:block; }
+.discount-title { font-size:.85rem; font-weight:600; margin-bottom:.4rem; }
+.discount-desc { font-size:.75rem; color:var(--white2); line-height:1.5; }
+.discount-pct {
+  font-family:'Bebas Neue',sans-serif; font-size:2rem;
+  color:var(--amber); margin-top:.8rem; display:block;
+}
+
+/* Hidden panels */
+.pricing-panel { display:none; }
+.pricing-panel.active { display:block; }
+
+/* ═══════════════════════════════════════
+   FAQ
+═══════════════════════════════════════ */
+#faq {
+  background:var(--black2);
+  padding:var(--gap) 5vw;
+}
+.faq-inner { max-width:900px; margin:0 auto; }
+.faq-h2 { font-size:clamp(2.5rem,4.5vw,4.5rem); margin-bottom:3rem; }
+.faq-item {
+  border-top:1px solid rgba(255,255,255,.07);
+  cursor:pointer;
+}
+.faq-item:last-child { border-bottom:1px solid rgba(255,255,255,.07); }
+.faq-q {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  gap:2rem; padding:1.5rem 0;
+  font-size:.92rem; font-weight:500; line-height:1.5;
+}
+.faq-ico {
+  color:var(--amber); font-size:1.4rem; flex-shrink:0;
+  transition:transform .35s; line-height:1; margin-top:-.05rem;
+}
+.faq-a {
+  max-height:0; overflow:hidden;
+  transition:max-height .45s ease, padding .3s;
+  color:var(--white2); font-size:.85rem; line-height:1.75;
+}
+.faq-item.open .faq-a { max-height:400px; padding-bottom:1.5rem; }
+.faq-item.open .faq-ico { transform:rotate(45deg); }
+
+/* ═══════════════════════════════════════
+   FINAL CTA
+═══════════════════════════════════════ */
+#final-cta {
+  padding:var(--gap-lg) 5vw;
+  text-align:center; position:relative; overflow:hidden;
+}
+#final-cta::before {
+  content:'EDIT';
+  font-family:'Bebas Neue',sans-serif; font-size:32vw;
+  color:rgba(232,160,32,.025);
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none; white-space:nowrap; z-index:0;
+}
+.final-cta-inner { position:relative; z-index:1; }
+.final-cta-h2 { font-size:clamp(3rem,6.5vw,7rem); margin-bottom:1.2rem; }
+.final-cta-sub {
+  color:var(--white2); max-width:560px; margin:0 auto 2.5rem;
+  font-size:1rem; line-height:1.75;
+}
+.final-cta-meta {
+  margin-top:1.2rem; font-size:.75rem; color:var(--white2);
+  display:flex; align-items:center; justify-content:center; gap:1.5rem; flex-wrap:wrap;
+}
+.final-cta-meta span { display:flex; align-items:center; gap:.4rem; }
+.final-cta-meta span::before { content:'✓'; color:var(--amber); }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background:var(--black);
+  border-top:1px solid rgba(255,255,255,.05);
+  padding:2rem 5vw;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:1rem;
+}
+.footer-brand { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:.1em; color:var(--amber); }
+.footer-links { display:flex; gap:1.5rem; }
+.footer-links a { font-size:.72rem; color:var(--white2); transition:color .2s; }
+.footer-links a:hover { color:var(--white); }
+.footer-copy { font-size:.68rem; color:var(--white3); }
+
+/* ═══════════════════════════════════════
+   IMAGE PLACEHOLDER STYLE
+═══════════════════════════════════════ */
+.img-placeholder {
+  background: var(--black3);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:.6rem;
+  color:var(--white3); font-size:.72rem;
+  text-align:center; padding:2rem;
+  border:1px dashed rgba(232,160,32,.2);
+  min-height:200px;
+}
+.img-placeholder .ip-icon { font-size:2rem; margin-bottom:.3rem; opacity:.5; }
+.img-placeholder .ip-dim  { font-size:.62rem; opacity:.5; }
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════ */
+.reveal {
+  opacity:0; transform:translateY(28px);
+  transition:opacity .65s ease, transform .65s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ═══════════════════════════════════════
+   SPOTS BAR
+═══════════════════════════════════════ */
+.spots-bar {
+  background:rgba(232,160,32,.07);
+  border:1px solid var(--amber-line);
+  padding:.9rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; flex-wrap:wrap;
+  margin-bottom:2rem;
+}
+.spots-bar-text { font-size:.78rem; color:var(--amber); font-family:'DM Mono',monospace; letter-spacing:.06em; }
+.spots-track {
+  flex:1; max-width:200px; height:4px;
+  background:rgba(255,255,255,.08); position:relative;
+}
+.spots-fill {
+  position:absolute; left:0; top:0; bottom:0;
+  background:var(--amber);
+  width:65%; /* Update with real fill % */
+  transition:width 1s ease;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:1024px){
+  .bundle-grid { grid-template-columns:1fr 1fr; }
+  .individual-grid { grid-template-columns:1fr 1fr; }
+  .testi-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:768px){
+  .hero-inner { grid-template-columns:1fr; padding-top:110px; }
+  .event-card { max-width:480px; }
+  .problem-split { grid-template-columns:1fr; }
+  .problem-img { aspect-ratio:16/9; }
+  .instructor-inner { grid-template-columns:1fr; }
+  .for-who-cols { grid-template-columns:1fr; }
+  .included-grid { grid-template-columns:1fr 1fr; }
+  .curriculum-head { grid-template-columns:1fr; }
+  .discount-grid { grid-template-columns:1fr 1fr; }
+  .bundle-grid { grid-template-columns:1fr; }
+  #nav .nav-links { display:none; }
+}
+@media(max-width:560px){
+  .individual-grid { grid-template-columns:1fr; }
+  .included-grid { grid-template-columns:1fr; }
+  .testi-grid { grid-template-columns:1fr; }
+  .discount-grid { grid-template-columns:1fr; }
+  .instructor-kpis { gap:1.5rem; flex-wrap:wrap; }
+  #countdown { gap:1rem; }
+}
+
+/* ═══════════════════════════════════════
+   HERO ENTRANCE ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from{ opacity:0; transform:translateY(32px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+.hero-eyebrow { opacity:0; animation:fadeUp .7s .1s ease forwards; }
+.hero-h1      { opacity:0; animation:fadeUp .7s .25s ease forwards; }
+.hero-sub     { opacity:0; animation:fadeUp .7s .4s ease forwards; }
+.hero-actions { opacity:0; animation:fadeUp .7s .55s ease forwards; }
+.event-card   { opacity:0; animation:fadeUp .7s .5s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <div class="nav-brand">RIQZ</div>
+  <div class="nav-links">
+    <a href="#curriculum">Temario</a>
+    <a href="#instructor">Instructor</a>
+    <a href="#pricing">Precios</a>
+    <a href="#faq">FAQ</a>
+    <a href="#pricing" class="btn btn-amber nav-cta">Reservar lugar →</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+
+  <!-- ╔══════════════════════════════════════╗
+       ║  IMAGE ZONE: HERO BACKGROUND         ║
+       ║  Tamaño recomendado: 1920×1080px     ║
+       ║  Estilo: setup de edición, oscuro,   ║
+       ║  cinematográfico. Sin fondos blancos ║
+       ╚══════════════════════════════════════╝ -->
+  <div class="hero-bg-img">
+    <!-- Reemplaza con: <img src="images/hero-bg.jpg" alt=""> -->
+    <div class="img-placeholder" style="min-height:100vh;">
+      <span class="ip-icon">🎬</span>
+      <b>HERO BACKGROUND</b>
+      <span>Reemplaza con tu imagen de fondo</span>
+      <span class="ip-dim">1920×1080px — Editing setup, cinematográfico, oscuro</span>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <!-- Left copy -->
+    <div>
+      <div class="hero-eyebrow mono">
+        <span class="hero-eyebrow-dot"></span>
+        Taller en Vivo · Online · 20 Cupos
+      </div>
+      <h1 class="hero-h1 d">
+        TU CONTENIDO<br>
+        <em>YA EXISTE.</em>
+        EL PROBLEMA<br>ES CÓMO SE VE.
+      </h1>
+      <p class="hero-sub">
+        Aprende en vivo el sistema exacto de edición para YouTube que transforma videos comunes en contenido que retiene, convierte y construye autoridad real.
+      </p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-amber btn-lg">Reservar mi lugar — desde $97 USD</a>
+        <span class="hero-micro">Garantía de satisfacción total incluida</span>
+      </div>
+    </div>
+
+    <!-- Right event card -->
+    <div>
+      <div class="event-card">
+        <div class="event-live-tag">● En Vivo · Próxima Fecha</div>
+        <div class="event-stats">
+          <div class="estat"><div class="estat-n d">20</div><div class="estat-l">Cupos Máx.</div></div>
+          <div class="estat"><div class="estat-n d">4H</div><div class="estat-l">Duración</div></div>
+          <div class="estat"><div class="estat-n d">8</div><div class="estat-l">Talleres</div></div>
+          <div class="estat"><div class="estat-n d">100%</div><div class="estat-l">En Vivo</div></div>
+        </div>
+        <div class="event-meta">
+          <div class="emeta-row"><span class="emeta-k">Formato</span><span class="emeta-v">Online · Zoom</span></div>
+          <div class="emeta-row"><span class="emeta-k">Fecha ancla</span><span class="emeta-v hi">[FECHA]</span></div>
+          <div class="emeta-row"><span class="emeta-k">Hora</span><span class="emeta-v">[HORA] · [ZONA]</span></div>
+          <div class="emeta-row"><span class="emeta-k">Desde</span><span class="emeta-v hi">$97 USD</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COUNTDOWN ═══ -->
+<div id="countdown">
+  <span class="mono dim">Inscripciones cierran en</span>
+  <div class="cd-units">
+    <div class="cd-unit"><span class="cd-n" id="cd-d">00</span><span class="cd-l">Días</span></div>
+    <div class="cd-unit"><span class="cd-n" id="cd-h">00</span><span class="cd-l">Horas</span></div>
+    <div class="cd-unit"><span class="cd-n" id="cd-m">00</span><span class="cd-l">Min</span></div>
+    <div class="cd-unit"><span class="cd-n" id="cd-s">00</span><span class="cd-l">Seg</span></div>
+  </div>
+  <a href="#pricing" class="btn btn-amber" style="padding:.65rem 1.6rem;font-size:.68rem;">Quiero mi lugar →</a>
+</div>
+
+<!-- ═══ PROOF STRIP ═══ -->
+<div id="proof-strip">
+  <div class="proof-item">🎬 <span>8</span> Talleres Disponibles</div>
+  <div class="proof-item">👥 <span>+200</span> Alumnos Formados</div>
+  <div class="proof-item">⭐ <span>4.9/5</span> Valoración promedio</div>
+  <div class="proof-item">🎥 <span>+500</span> Videos Editados por alumnos</div>
+  <div class="proof-item">🔒 Garantía de satisfacción total</div>
+</div>
+
+<!-- ═══ PROBLEM ═══ -->
+<section style="padding:var(--gap) 0;">
+  <div id="problem">
+    <div class="problem-split">
+      <div class="reveal">
+        <div class="label-row mono">El Problema Real</div>
+        <h2 class="problem-h2 d">BUEN CONTENIDO.<br><span class="amber">MAL EDITADO.</span><br>NADIE LO VE.</h2>
+        <p class="problem-body">Pasas horas grabando. Tienes ideas reales, valor real, experiencia real. Pero cuando publicas, el silencio es ensordecedor. El problema no es tu tema. Es que tu video no está editado para retener.</p>
+        <ul class="pain-list">
+          <li><div><b>Retención menor al 40%</b>La gente se va en los primeros 30 segundos. El gancho no está funcionando y no sabes por qué.</div></li>
+          <li><div><b>Videos que se ven "amateurs"</b>Sin títulos dinámicos, sin cortes rítmicos, sin b-roll estratégico. No se ve a la altura de lo que ofreces.</div></li>
+          <li><div><b>Horas editando sin sistema</b>Cada video es improvisar desde cero. Sin estructura. Sin proceso. Sin consistencia.</div></li>
+        </ul>
+      </div>
+
+      <!-- ╔══════════════════════════════════════╗
+           ║  IMAGE ZONE: ANTES / DESPUÉS          ║
+           ║  Tamaño: 800×1000px                  ║
+           ║  Estilo: Split screen o screenshot   ║
+           ║  del timeline de edición             ║
+           ╚══════════════════════════════════════╝ -->
+      <div class="problem-img reveal">
+        <!-- Reemplaza con: <img src="images/before-after.jpg" alt="Antes y después de edición"> -->
+        <div class="img-placeholder" style="min-height:500px;">
+          <span class="ip-icon">🖥️</span>
+          <b>ANTES / DESPUÉS</b>
+          <span>Screenshot del timeline de edición</span>
+          <span class="ip-dim">800×1000px — Split comparison o editing screen</span>
+        </div>
+        <div class="problem-img-badge">
+          <b>+60%</b>retención promedio post-taller
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CURRICULUM ═══ -->
+<section id="curriculum">
+  <div class="curriculum-head reveal">
+    <div>
+      <div class="label-row mono">Lo que vas a aprender</div>
+      <h2 class="curriculum-h2 d">EL SISTEMA<br><span class="amber">COMPLETO.</span></h2>
+    </div>
+    <p class="curriculum-intro">No teoría. No slides genéricos. Verás mi pantalla, mis decisiones, mi proceso — en tiempo real. Con tus preguntas respondidas en el momento.</p>
+  </div>
+  <div class="module-grid">
+    <div class="module-row reveal"><span class="m-num">01</span><div><div class="m-title">El Gancho — Los primeros 8 segundos</div><div class="m-desc">Cómo identificar o crear el gancho que paraliza el scroll y obliga a seguir viendo.</div></div><span class="m-tag">Fundamental</span></div>
+    <div class="module-row reveal"><span class="m-num">02</span><div><div class="m-title">Opener Cinematográfico</div><div class="m-desc">Animación con footage del speaker, gráficos y logo. El opener que construye autoridad desde el segundo 1.</div></div><span class="m-tag">Motion</span></div>
+    <div class="module-row reveal"><span class="m-num">03</span><div><div class="m-title">Lower Thirds & Introducción</div><div class="m-desc">Cómo presentar al speaker con credibilidad. Tipografías, animaciones y posicionamiento exacto.</div></div><span class="m-tag">Diseño</span></div>
+    <div class="module-row reveal"><span class="m-num">04</span><div><div class="m-title">El Cuerpo — Zoom, Cortes, Títulos y Ritmo</div><div class="m-desc">Regla de los 30 segundos. Zoom funcional. Eye level. B-roll estratégico. Editar para que nadie se vaya.</div></div><span class="m-tag">Core</span></div>
+    <div class="module-row reveal"><span class="m-num">05</span><div><div class="m-title">B-roll & Stock Footage</div><div class="m-desc">Cuándo usarlo, cómo encontrarlo en Envato y cómo integrarlo para que se sienta parte del video.</div></div><span class="m-tag">Producción</span></div>
+    <div class="module-row reveal"><span class="m-num">06</span><div><div class="m-title">Títulos Animados & Title Slides</div><div class="m-desc">Motion graphics que enfatizan sin distraer. Sistemas reutilizables que aceleran tu flujo de trabajo.</div></div><span class="m-tag">Motion</span></div>
+    <div class="module-row reveal"><span class="m-num">07</span><div><div class="m-title">Música — El Director Invisible</div><div class="m-desc">Cómo elegir música por sección. Fuentes sin copyright. Cómo mezclarla perfectamente con la voz.</div></div><span class="m-tag">Audio</span></div>
+    <div class="module-row reveal"><span class="m-num">08</span><div><div class="m-title">Cierre, CTA & Outro</div><div class="m-desc">Lower third de sociales. Call to action que convierte. Animación de outro que retiene suscriptores.</div></div><span class="m-tag">Conversión</span></div>
+  </div>
+</section>
+
+<!-- ═══ IMPACT IMAGE 1 ═══ -->
+<div id="impact-1">
+  <!-- ╔══════════════════════════════════════╗
+       ║  IMAGE ZONE: PROCESO EN ACCIÓN       ║
+       ║  Tamaño: 1920×700px                  ║
+       ║  Estilo: Wide crop — manos en        ║
+       ║  teclado, pantalla con timeline,     ║
+       ║  setup de edición profesional        ║
+       ╚══════════════════════════════════════╝ -->
+  <!-- Reemplaza con: <img src="images/process-wide.jpg" alt="Proceso de edición"> -->
+  <div class="img-placeholder" style="height:100%; min-height:350px;">
+    <span class="ip-icon">⌨️</span>
+    <b>PROCESO EN ACCIÓN — WIDE</b>
+    <span>Manos en teclado, pantalla con timeline abierto</span>
+    <span class="ip-dim">1920×700px — Cinematográfico, horizontal</span>
+  </div>
+  <div class="impact-caption">
+    <p class="mono amber" style="margin-bottom:.3rem;">En vivo · Pantalla abierta</p>
+    <p class="d" style="font-size:clamp(1.5rem,3vw,2.5rem);">VES CADA DECISIÓN.<br>EN TIEMPO REAL.</p>
+  </div>
+</div>
+
+<!-- ═══ FOR WHO ═══ -->
+<section style="padding:var(--gap) 0;">
+  <div id="for-who">
+    <div class="for-who-head reveal">
+      <div class="label-row mono" style="justify-content:center;">¿Para quién es esto?</div>
+      <h2 class="for-who-h2 d">ESTO ES <span class="amber">PARA TI.</span></h2>
+      <p class="for-who-sub">O definitivamente no lo es. Sé honesto contigo antes de invertir.</p>
+    </div>
+    <div class="for-who-cols">
+      <div class="fw-col reveal">
+        <div class="fw-col-title d"><span class="amber">✓</span> SÍ ES PARA TI</div>
+        <ul class="check-list">
+          <li class="yes-icon"><div><b>Tienes un canal de YouTube</b> activo o estás a punto de lanzarlo con intención comercial.</div></li>
+          <li class="yes-icon"><div><b>Creas contenido</b> para tu negocio, marca personal o clientes de agencia.</div></li>
+          <li class="yes-icon"><div><b>Ya usas Premiere, Final Cut o DaVinci</b> y quieres ir al siguiente nivel técnico.</div></li>
+          <li class="yes-icon"><div><b>Tus ideas son valiosas</b> pero tus videos no se ven a la altura de lo que ofreces.</div></li>
+          <li class="yes-icon"><div><b>Quieres un sistema reproducible,</b> no improvisar en cada proyecto.</div></li>
+          <li class="yes-icon"><div><b>Puedes estar en vivo</b> el día del taller con atención completa.</div></li>
+        </ul>
+      </div>
+      <div class="fw-col alt reveal">
+        <div class="fw-col-title d"><span style="color:var(--red)">✕</span> NO ES PARA TI</div>
+        <ul class="check-list">
+          <li class="no-icon"><div>Nunca has editado un video y buscas empezar desde absoluto cero.</div></li>
+          <li class="no-icon"><div>Quieres un curso pregrabado para ver "cuando tengas tiempo".</div></li>
+          <li class="no-icon"><div>No estás dispuesto a aplicar lo aprendido en los días siguientes.</div></li>
+          <li class="no-icon"><div>Buscas atajos mágicos sin entender el proceso real detrás.</div></li>
+          <li class="no-icon"><div>Tu meta es aprender a editar solo como hobby sin propósito comercial.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INSTRUCTOR ═══ -->
+<section id="instructor">
+  <div class="instructor-inner">
+    <div class="instructor-img-wrap reveal">
+      <!-- ╔══════════════════════════════════════╗
+           ║  IMAGE ZONE: FOTO DEL INSTRUCTOR     ║
+           ║  Tamaño: 700×900px                   ║
+           ║  Estilo: Editorial, fondo oscuro,    ║
+           ║  setup de estudio visible detrás     ║
+           ║  NO usar fondo blanco ni ring light  ║
+           ╚══════════════════════════════════════╝ -->
+      <div class="instructor-img">
+        <!-- Reemplaza con: <img src="images/instructor.jpg" alt="[Nombre del Instructor]"> -->
+        <div class="img-placeholder" style="min-height:500px;">
+          <span class="ip-icon">👤</span>
+          <b>FOTO DEL INSTRUCTOR</b>
+          <span>Estilo editorial · Fondo oscuro · Setup visible</span>
+          <span class="ip-dim">700×900px — NO fondo blanco</span>
+        </div>
+      </div>
+      <div class="instructor-corner"></div>
+    </div>
+    <div class="reveal">
+      <div class="label-row mono">Tu instructor</div>
+      <h2 class="instructor-h2 d">[NOMBRE<br>DEL SPEAKER]</h2>
+      <div class="instructor-role mono">Editor de Video · Creador · Instructor</div>
+      <p class="instructor-bio">Llevo [X] años en el mundo de la edición de video profesional. He trabajado con podcasters, coaches, marcas personales y agencias construyendo el tipo de videos que la gente no puede dejar de ver.</p>
+      <p class="instructor-bio">Todo lo que voy a enseñarte no viene de un libro. Viene de cientos de proyectos reales, errores costosos y el sistema que desarrollé para que cada video cumpla su objetivo: retener y convertir.</p>
+      <div class="instructor-kpis">
+        <div><span class="ikpi-n d">[X]+</span><span class="ikpi-l">Videos Editados</span></div>
+        <div><span class="ikpi-n d">[X]</span><span class="ikpi-l">Años de Exp.</span></div>
+        <div><span class="ikpi-n d">[X]+</span><span class="ikpi-l">Alumnos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IMPACT IMAGE 2 ═══ -->
+<div id="impact-2">
+  <!-- ╔══════════════════════════════════════╗
+       ║  IMAGE ZONE: RESULTADOS / ALUMNO     ║
+       ║  Tamaño: 1920×600px                  ║
+       ║  Estilo: Dashboard de analytics,     ║
+       ║  alumno trabajando, o screenshot de  ║
+       ║  video con alta retención            ║
+       ╚══════════════════════════════════════╝ -->
+  <!-- Reemplaza con: <img src="images/results-wide.jpg" alt="Resultados"> -->
+  <div class="img-placeholder" style="height:100%; min-height:300px;">
+    <span class="ip-icon">📈</span>
+    <b>RESULTADOS / ALUMNO EN ACCIÓN</b>
+    <span>Dashboard de analytics, screenshot de retención alta, o alumno trabajando</span>
+    <span class="ip-dim">1920×600px — Wide, cinematográfico</span>
+  </div>
+  <div class="impact-2-text">
+    <div class="impact-2-quote">
+      <blockquote class="d">"DESPUÉS DEL TALLER MI RETENCIÓN SUBIÓ DE 28% A 67%."</blockquote>
+      <cite class="mono">— [Nombre Alumno] · [Ocupación] · Alumni Cohorte [X]</cite>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials" style="padding:var(--gap) 5vw; max-width:1400px; margin:0 auto;">
+  <div class="label-row mono reveal">Lo que dicen los alumnos</div>
+  <h2 class="testimonials-h2 d reveal">RESULTADOS<br><span class="amber">REALES.</span></h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Llevaba 2 años creando contenido sin entender por qué mis videos no retenían. En 4 horas de taller entendí exactamente qué estaba haciendo mal. El gancho, los cortes, la música. Todo cambió."</p>
+      <div class="testi-author">
+        <!-- IMAGE ZONE: Avatar alumno 80×80px -->
+        <div class="testi-avatar">
+          <div class="img-placeholder" style="min-height:42px; padding:.3rem;">
+            <span style="font-size:.7rem;">👤</span>
+          </div>
+        </div>
+        <div><div class="testi-name">[Nombre Alumno 1]</div><div class="testi-handle">@handle · YouTube Creator</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"El taller de VSL fue game-changer para mi negocio. Aprendí a editar videos de venta que realmente convierten. Mi primer VSL post-taller generó 3 ventas en la primera semana."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">
+          <div class="img-placeholder" style="min-height:42px; padding:.3rem;"><span style="font-size:.7rem;">👤</span></div>
+        </div>
+        <div><div class="testi-name">[Nombre Alumno 2]</div><div class="testi-handle">@handle · Coach de Negocios</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Soy editor freelance y el taller de Podcast me dio un sistema que aplico en todos mis proyectos. Ahora entrego más rápido, con más calidad y cobro más. La inversión se pagó sola en el primer cliente."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">
+          <div class="img-placeholder" style="min-height:42px; padding:.3rem;"><span style="font-size:.7rem;">👤</span></div>
+        </div>
+        <div><div class="testi-name">[Nombre Alumno 3]</div><div class="testi-handle">@handle · Editor Freelance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INCLUDED ═══ -->
+<section id="included">
+  <div class="included-inner">
+    <div class="label-row mono reveal">Todo lo que incluye</div>
+    <h2 class="included-h2 d reveal">LO QUE <span class="amber">LLEVAS.</span></h2>
+    <div class="included-grid">
+      <div class="inc-item reveal"><span class="inc-icon">🎬</span><div class="inc-title">4 Horas en Vivo</div><div class="inc-desc">Sesión intensiva con pantalla abierta. Proceso en tiempo real. Preguntas respondidas en el momento.</div></div>
+      <div class="inc-item reveal"><span class="inc-icon">🎥</span><div class="inc-title">Grabación Permanente</div><div class="inc-desc">Acceso de por vida a la grabación completa en alta calidad. Vuelve a verlo cuantas veces necesites.</div></div>
+      <div class="inc-item reveal"><span class="inc-icon">📋</span><div class="inc-title">Checklist de Edición</div><div class="inc-desc">El checklist exacto que uso en cada proyecto. Nunca más improvisar. Mismo estándar en cada video.</div></div>
+      <div class="inc-item reveal"><span class="inc-icon">🎨</span><div class="inc-title">Templates de Motion</div><div class="inc-desc">Lower thirds, títulos y openers editables. Listos para aplicar en tu próximo video el mismo día.</div></div>
+      <div class="inc-item reveal"><span class="inc-icon">💬</span><div class="inc-title">Comunidad Privada</div><div class="inc-desc">Acceso al grupo exclusivo de participantes para feedback, dudas y networking post-taller.</div></div>
+      <div class="inc-item reveal"><span class="inc-icon">🔁</span><div class="inc-title">Soporte Post-Taller</div><div class="inc-desc">Una semana de soporte directo para que implementes lo aprendido sin quedarte atascado.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-head reveal">
+      <div class="label-row mono" style="justify-content:center;">Inversión</div>
+      <h2 class="pricing-h2 d">ELIGE TU<br><span class="amber">NIVEL.</span></h2>
+      <p class="pricing-sub">Desde un taller individual hasta el sistema completo de 8 talleres. Cada opción incluye grabación permanente, templates y soporte.</p>
+    </div>
+
+    <!-- Toggle -->
+    <div class="pricing-toggle">
+      <button class="toggle-btn active" onclick="showPanel('individual',this)">Talleres Individuales</button>
+      <button class="toggle-btn" onclick="showPanel('bundles',this)">Paquetes & Bundles</button>
+    </div>
+
+    <!-- ── PANEL: INDIVIDUAL ── -->
+    <div id="panel-individual" class="pricing-panel active">
+      <div class="spots-bar">
+        <span class="spots-bar-text">⚠ CUPOS LIMITADOS A 20 POR TALLER — SE LLENAN POR ORDEN DE INSCRIPCIÓN</span>
+        <div class="spots-track"><div class="spots-fill"></div></div>
+        <span class="mono amber" style="font-size:.65rem;">13/20 llenos</span>
+      </div>
+      <div class="individual-grid">
+        <div class="ind-card anchor">
+          <div class="ind-badge">ANCLA</div>
+          <div class="ind-level mono">Intermedio</div>
+          <div class="ind-title">YouTube Video Editing</div>
+          <div class="ind-price d">$147<span> USD</span></div>
+          <div style="font-size:.75rem; color:var(--white2); line-height:1.5;">El taller más completo. Gancho, opener, cuerpo, cierre y outro. El sistema completo de principio a fin.</div>
+          <a href="[LINK-YT]" class="btn btn-amber btn-full" style="margin-top:auto;">Inscribirme →</a>
+        </div>
+        <div class="ind-card">
+          <div class="ind-level mono">Intermedio</div>
+          <div class="ind-title">E-Learning / Online Course</div>
+          <div class="ind-price d">$147<span> USD</span></div>
+          <div style="font-size:.75rem; color:var(--white2); line-height:1.5;">Edición profesional para cursos en línea. Alta demanda B2B. Sistema aplicable desde el día uno.</div>
+          <a href="[LINK-EL]" class="btn btn-outline btn-full" style="margin-top:auto;">Inscribirme →</a>
+        </div>
+        <div class="ind-card">
+          <div class="ind-level mono">Avanzado</div>
+          <div class="ind-title">VSL (Video Sales Letter)</div>
+          <div class="ind-price d">$197<span> USD</span></div>
+          <div style="font-size:.75rem; color:var(--white2); line-height:1.5;">El video que vende. ROI directo y demostrable. Para quienes quieren que su edición genere ingresos.</div>
+          <a href="[LINK-VSL]" class="btn btn-outline btn-full" style="margin-top:auto;">Inscribirme →</a>
+        </div>
+        <div class="ind-card">
+          <div class="ind-level mono">Avanzado</div>
+          <div class="ind-title">Ads & Testimonials</div>
+          <div class="ind-price d">$197<span> USD</span></div>
+          <div style="font-size:.75rem; color:var(--white2); line-height:1.5;">Edición de alto impacto comercial para anuncios y testimoniales. Alta aplicación en agencias.</div>
+          <a href="[LINK-ADS]" class="btn btn-outline btn-full" style="margin-top:auto;">Inscribirme →</a>
+        </div>
+        <div class="ind-card">
+          <div class="ind-level mono">Básico-Medio</div>
+          <div class="ind-title">Podcast Editing</div>
+          <div class="ind-price d">$97<span> USD</span></div>
+          <div style="font-size:.75rem; color:var(--white2); line-height:1.5;">Sistema completo para podcast de video. Openers, lower thirds, title animations y CTAs.</div>
+          <a href="[LINK-POD]" class="btn btn-outline btn-full" style="margin-top:auto;">Inscribirme →</a>
+        </div>
+        <div class="ind-card">
+          <div class="ind-level mono">Básico</div>
+          <div class="ind-title">Vlog Editing</div>
+          <div class="ind-price d">$97<span> USD</span></div>
+          <div style="font-size:.75rem; color:var(--white2); line-height:1.5;">La puerta de entrada. Para creadores que quieren vlogs con ritmo, energía y estética definida.</div>
+          <a href="[LINK-VLG]" class="btn btn-outline btn-full" style="margin-top:auto;">Inscribirme →</a>
+        </div>
+        <div class="ind-card">
+          <div class="ind-level mono">Intermedio</div>
+          <div class="ind-title">Real Estate Tour</div>
+          <div class="ind-price d">$127<span> USD</span></div>
+          <div style="font-size:.75rem; color:var(--white2); line-height:1.5;">Nicho específico con alta disposición a pagar. Para agentes y productoras inmobiliarias.</div>
+          <a href="[LINK-RE]" class="btn btn-outline btn-full" style="margin-top:auto;">Inscribirme →</a>
+        </div>
+        <div class="ind-card">
+          <div class="ind-level mono">Intermedio</div>
+          <div class="ind-title">Event Recap</div>
+          <div class="ind-price d">$127<span> USD</span></div>
+          <div style="font-size:.75rem; color:var(--white2); line-height:1.5;">B2B directo. Para eventos corporativos, conferencias y marcas que documentan sus actividades.</div>
+          <a href="[LINK-EV]" class="btn btn-outline btn-full" style="margin-top:auto;">Inscribirme →</a>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:1.5rem; font-size:.78rem; color:var(--white3);">¿Quieres más de un taller? Mira los paquetes → <button onclick="showPanel('bundles', document.querySelectorAll('.toggle-btn')[1])" style="background:none;border:none;color:var(--amber);cursor:pointer;font-size:.78rem;font-family:'DM Mono',monospace;letter-spacing:.08em;">Ver Bundles →</button></p>
+    </div>
+
+    <!-- ── PANEL: BUNDLES ── -->
+    <div id="panel-bundles" class="pricing-panel">
+      <div class="bundle-grid">
+        <!-- BUNDLE CREADOR -->
+        <div class="bundle-card reveal">
+          <span class="bundle-badge badge-popular">Más Popular</span>
+          <div class="bundle-name d">BUNDLE<br>CREADOR</div>
+          <p class="bundle-desc">Para el creador que quiere dominar los formatos que más se usan hoy.</p>
+          <div class="bundle-price-row">
+            <div>
+              <div class="bundle-price d">$247</div>
+              <div class="bundle-was">$341 USD por separado</div>
+            </div>
+          </div>
+          <div class="bundle-save">Ahorras $94 USD — 27% OFF</div>
+          <ul class="bundle-includes">
+            <li><b>YouTube Video Editing</b> ($147)</li>
+            <li><b>Podcast Editing</b> ($97)</li>
+            <li><b>Vlog Editing</b> ($97)</li>
+            <li>Grabación permanente de los 3</li>
+            <li>Templates pack completo x3</li>
+            <li>Comunidad prioritaria</li>
+            <li>2 semanas de soporte</li>
+            <li>Checklist maestra de edición</li>
+          </ul>
+          <a href="[LINK-BUNDLE-CREADOR]" class="btn btn-amber btn-full">Quiero este paquete →</a>
+        </div>
+
+        <!-- BUNDLE PRO -->
+        <div class="bundle-card featured reveal">
+          <span class="bundle-badge badge-pro">Bundle PRO</span>
+          <div class="bundle-name d">BUNDLE<br>PRO</div>
+          <p class="bundle-desc">Para el editor o creador que convierte su habilidad en un servicio de alto valor.</p>
+          <div class="bundle-price-row">
+            <div>
+              <div class="bundle-price d">$497</div>
+              <div class="bundle-was">$815 USD por separado</div>
+            </div>
+          </div>
+          <div class="bundle-save">Ahorras $318 USD — 39% OFF</div>
+          <ul class="bundle-includes">
+            <li><b>YouTube Video Editing</b> ($147)</li>
+            <li><b>VSL</b> ($197)</li>
+            <li><b>Ads & Testimonials</b> ($197)</li>
+            <li><b>E-Learning</b> ($147)</li>
+            <li><b>Real Estate Tour</b> ($127)</li>
+            <li>Grabaciones permanentes x5</li>
+            <li>Templates PRO editables</li>
+            <li>Comunidad VIP + canal privado</li>
+            <li>1 mes de soporte con feedback</li>
+            <li>Q&A grupal mensual</li>
+            <li>Recursos stock footage curados</li>
+          </ul>
+          <a href="[LINK-BUNDLE-PRO]" class="btn btn-amber btn-full">Quiero este paquete →</a>
+        </div>
+
+        <!-- BUNDLE VIP -->
+        <div class="bundle-card reveal">
+          <span class="bundle-badge badge-vip">Acceso VIP</span>
+          <div class="bundle-name d">BUNDLE<br>VIP</div>
+          <p class="bundle-desc">Para agencias y editores que quieren dominar múltiples formatos de alto valor comercial.</p>
+          <div class="bundle-price-row">
+            <div>
+              <div class="bundle-price d">$397</div>
+              <div class="bundle-was">$568 USD por separado</div>
+            </div>
+          </div>
+          <div class="bundle-save">Ahorras $171 USD — 30% OFF</div>
+          <ul class="bundle-includes">
+            <li><b>YouTube Video Editing</b> ($147)</li>
+            <li><b>E-Learning</b> ($147)</li>
+            <li><b>VSL</b> ($197)</li>
+            <li><b>Event Recap</b> ($127)</li>
+            <li>Grabaciones permanentes x4</li>
+            <li>Templates editables x4</li>
+            <li>Acceso VIP comunidad</li>
+            <li>3 semanas de soporte</li>
+          </ul>
+          <a href="[LINK-BUNDLE-VIP]" class="btn btn-outline btn-full">Quiero este paquete →</a>
+        </div>
+
+        <!-- MASTERCLASS COMPLETA -->
+        <div class="bundle-card reveal" style="background:var(--black3); border:1px solid var(--amber-line);">
+          <span class="bundle-badge badge-master">🏆 Completo</span>
+          <div class="bundle-name d">MASTERCLASS<br>COMPLETA</div>
+          <p class="bundle-desc">Una sola inversión. Los 8 talleres. Para siempre.</p>
+          <div class="bundle-price-row">
+            <div>
+              <div class="bundle-price d">$697</div>
+              <div class="bundle-was">$1,136 USD por separado</div>
+            </div>
+          </div>
+          <div class="bundle-save">Ahorras $439 USD — 38% OFF</div>
+          <ul class="bundle-includes">
+            <li><b>Los 8 talleres completos</b></li>
+            <li>Grabaciones permanentes x8</li>
+            <li>Biblioteca completa de templates</li>
+            <li>Acceso fundador permanente</li>
+            <li>Soporte directo 3 meses</li>
+            <li>Badge "Certified Riqz Editor"</li>
+            <li>Prioridad en futuros talleres</li>
+            <li>Precio especial próximas ediciones</li>
+          </ul>
+          <a href="[LINK-MASTERCLASS]" class="btn btn-amber btn-full">Quiero el sistema completo →</a>
+        </div>
+      </div>
+
+      <!-- DISCOUNT SYSTEM -->
+      <div class="discount-section reveal">
+        <div class="label-row mono">Sistema de Fidelización</div>
+        <h3 class="discount-section-title d">DESCUENTOS <span class="amber">EXCLUSIVOS</span></h3>
+        <p class="discount-section-sub">Los descuentos no son promociones. Son recompensas al compromiso. No están disponibles públicamente.</p>
+        <div class="discount-grid">
+          <div class="discount-item">
+            <span class="discount-icon">🎓</span>
+            <div class="discount-title">Alumni — 1 Taller</div>
+            <div class="discount-desc">Tomaste al menos 1 taller. Recibes un código privado en tu email post-taller. Válido por 7 días.</div>
+            <span class="discount-pct d">15% OFF</span>
+          </div>
+          <div class="discount-item">
+            <span class="discount-icon">⭐</span>
+            <div class="discount-title">Alumni Silver — 2-3 Talleres</div>
+            <div class="discount-desc">Acceso nivel Silver. Descuento en cualquier compra futura. Código personal e intransferible.</div>
+            <span class="discount-pct d">20% OFF</span>
+          </div>
+          <div class="discount-item">
+            <span class="discount-icon">🏅</span>
+            <div class="discount-title">Alumni Gold — 4+ Talleres</div>
+            <div class="discount-desc">Acceso anticipado a nuevos talleres + descuento máximo. Lista VIP exclusiva.</div>
+            <span class="discount-pct d">25% OFF</span>
+          </div>
+          <div class="discount-item">
+            <span class="discount-icon">👥</span>
+            <div class="discount-title">Programa de Referidos</div>
+            <div class="discount-desc">Trae a alguien y gana crédito. Referido en taller individual: $20 crédito. En bundle: $50 crédito. En masterclass: 1 taller gratis.</div>
+            <span class="discount-pct d">WIN-WIN</span>
+          </div>
+        </div>
+        <p style="margin-top:1.5rem; font-size:.75rem; color:var(--white3); text-align:center;">Los códigos de descuento alumni se envían automáticamente al email registrado al finalizar cada taller. No se aplican en compras anteriores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="label-row mono reveal">Preguntas Frecuentes</div>
+    <h2 class="faq-h2 d reveal">LAS DUDAS<br><span class="amber">QUE TIENES.</span></h2>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">¿Necesito experiencia previa en edición de video?<span class="faq-ico">+</span></div><div class="faq-a">Este taller está diseñado para personas que ya tienen una base en edición y quieren llevar su trabajo al siguiente nivel. Necesitas conocer tu software (Premiere, Final Cut o DaVinci). Si nunca has editado, te recomiendo primero dominar los fundamentos básicos.</div></div>
+      <div class="faq-item"><div class="faq-q">¿Qué software de edición necesito?<span class="faq-ico">+</span></div><div class="faq-a">El proceso funciona con cualquier software profesional: Adobe Premiere Pro, Final Cut Pro o DaVinci Resolve. El taller se dictará en [SOFTWARE], pero los principios y la estructura aplican a todos los programas.</div></div>
+      <div class="faq-item"><div class="faq-q">¿Qué pasa si no puedo asistir en vivo?<span class="faq-ico">+</span></div><div class="faq-a">Recibirás la grabación completa en alta calidad con acceso permanente. Sin embargo, recomendamos fuertemente asistir en vivo para aprovechar la sesión de preguntas y respuestas en tiempo real, que es donde ocurre la mayor parte del aprendizaje.</div></div>
+      <div class="faq-item"><div class="faq-q">¿Los templates son compatibles con mi versión de software?<span class="faq-ico">+</span></div><div class="faq-a">Los templates están diseñados para versiones actuales de Premiere Pro y Final Cut. Si tienes una versión específica, escríbenos antes de comprar y verificamos compatibilidad sin problema.</div></div>
+      <div class="faq-item"><div class="faq-q">¿Cómo funciona el descuento para alumnos antiguos?<span class="faq-ico">+</span></div><div class="faq-a">Al finalizar cada taller, recibirás automáticamente un código de descuento personal en tu email. El código es válido por 7 días y aplica para cualquier compra futura. Cuantos más talleres tomes, mayor el descuento: 15% con 1 taller, 20% con 2-3, y 25% con 4 o más.</div></div>
+      <div class="faq-item"><div class="faq-q">¿Tienen garantía de satisfacción?<span class="faq-ico">+</span></div><div class="faq-a">Sí. Si asistes al taller completo y sientes que no obtuviste el valor prometido, te devolvemos el 100% de tu inversión sin preguntas. Así de seguros estamos del contenido y de la transformación que produce.</div></div>
+      <div class="faq-item"><div class="faq-q">¿Cuándo son los próximos talleres?<span class="faq-ico">+</span></div><div class="faq-a">El taller ancla (YouTube Editing) se lanza primero. La secuencia completa está planificada mensualmente. Al registrarte recibirás el calendario actualizado de todos los talleres y tendrás acceso prioritario a inscribirte antes que el público general.</div></div>
+      <div class="faq-item"><div class="faq-q">¿Puedo comprar varios talleres y tomarlos en diferentes fechas?<span class="faq-ico">+</span></div><div class="faq-a">Absolutamente. Al comprar un bundle o la masterclass completa, accedes a todos los talleres incluidos a medida que se van realizando. Cada taller tiene su propia fecha de ejecución en vivo. Tu compra garantiza tu cupo en cada uno.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section id="final-cta">
+  <div class="final-cta-inner">
+    <div class="label-row mono reveal" style="justify-content:center;">Una sola decisión</div>
+    <h2 class="final-cta-h2 d reveal">TU PRÓXIMO VIDEO<br><span class="amber">LO CAMBIA TODO.</span></h2>
+    <p class="final-cta-sub reveal">Cada semana que pasa sin aprender esto es una semana de views que se van, de audiencia que no retiene y de negocios que no confían en tu contenido.</p>
+    <a href="#pricing" class="btn btn-amber btn-lg reveal">Ver planes y reservar mi lugar →</a>
+    <div class="final-cta-meta reveal">
+      <span>20 cupos máximo</span>
+      <span>Desde $97 USD</span>
+      <span>Grabación permanente</span>
+      <span>Garantía total</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-brand">RIQZ</div>
+  <div class="footer-links">
+    <a href="#">Política de Privacidad</a>
+    <a href="#">Términos y Condiciones</a>
+    <a href="#">Contacto</a>
+  </div>
+  <p class="footer-copy">© 2026 YouTube Editing Masterclass. Todos los derechos reservados.</p>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+/* NAV scroll */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* Countdown — cambia EVENT_DATE por la fecha real del primer taller */
+const EVENT_DATE = new Date('2026-04-15T10:00:00'); // ← CAMBIAR
+function tick() {
+  const now = new Date(), diff = EVENT_DATE - now;
+  if (diff <= 0) {
+    document.getElementById('countdown').innerHTML =
+      '<span class="mono amber" style="font-size:1rem;">● INSCRIPCIONES CERRADAS</span>';
+    return;
+  }
+  const pad = n => String(Math.floor(n)).padStart(2,'0');
+  document.getElementById('cd-d').textContent = pad(diff/86400000);
+  document.getElementById('cd-h').textContent = pad((diff%86400000)/3600000);
+  document.getElementById('cd-m').textContent = pad((diff%3600000)/60000);
+  document.getElementById('cd-s').textContent = pad((diff%60000)/1000);
+}
+tick(); setInterval(tick, 1000);
+
+/* Pricing toggle */
+function showPanel(id, btn) {
+  document.querySelectorAll('.pricing-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* FAQ accordion */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  });
+});
+
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
